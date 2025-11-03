@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visited Countries</title>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a href="/">← Back</a>
+  <h1>Visited by <%= (users.find(u => u.id === currentUserId) || {}).name || 'Selected user' %></h1>
+  <% if (countries && countries.length) { %>
+    <ul>
+      <% countries.forEach(function(c){ %>
+        <li>
+          <span class="swatch" style="background:<%= color %>"></span>
+          <%= c.country_name || c.country_code %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p>No visited countries yet.</p>
+  <% } %>
+</body>
+</html>
